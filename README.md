@@ -1,5 +1,194 @@
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
+# 📚 BookFinderApp — React Native
+
+Discover, buscar y guardar tus libros favoritos con una experiencia móvil fluida, moderna y minimalista.
+
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-4F46E5)
+![React Native](https://img.shields.io/badge/React%20Native-0.x-61DAFB?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript)
+![License](https://img.shields.io/badge/license-MIT-10B981)
+
+---
+
+## ✨ Características
+
+- Minimal UI con tipografía, espaciado y colores consistentes.
+- Búsqueda con autocompletado (typeahead) y resultados en paralelo.
+- Filtro por icono en la barra (Todos, Título, Autor, Editorial) con menú animado y persistencia.
+- Lista con animaciones sutiles, skeleton loaders y estado vacío elegante.
+- Pull-to-refresh y paginación con indicador de fin de lista.
+- Favoritos con swipe-to-remove, confirmación y toast nativo en Android.
+- Pantalla de detalles pulida con cabecera y botón de favorito en el header.
+- Gestos fluidos con `react-native-gesture-handler` e iconos con `react-native-vector-icons`.
+- Modo claro/oscuro del sistema (base preparada) y manejo coherente de StatusBar.
+
+---
+
+## 🧭 Navegación principal
+
+- `Buscar` — Búsqueda por texto con sugerencias y filtros.
+- `Favoritos` — Tu colección, con swipe para eliminar.
+- `Detalles` — Información del libro, portada grande, y toggle de favorito en el header.
+
+---
+
+## 📸 Screenshots
+
+> Coloca tus capturas en `docs/screenshots/` y actualiza las rutas si quieres que se muestren aquí.
+
+| Búsqueda (vacía) | Resultados | Detalle | Favoritos |
+|---|---|---|---|
+| ![Búsqueda vacía](docs/screenshots/search-empty.jpg) | ![Resultados](docs/screenshots/search-results.jpg) | ![Detalle](docs/screenshots/details.jpg) | ![Favoritos](docs/screenshots/favorites.jpg) |
+
+---
+
+## 🛠️ Stack técnico
+
+- React Native + TypeScript
+- React Navigation (Stack + Bottom Tabs)
+- `react-native-gesture-handler` (gestos y swipe)
+- `react-native-vector-icons` (Ionicons)
+- AsyncStorage para favoritos y preferencias (filtro)
+- Google Books API (búsqueda y sugerencias)
+
+---
+
+## 📦 Librerías utilizadas
+
+- __React Navigation__
+  - `@react-navigation/native`
+  - `@react-navigation/native-stack`
+  - `@react-navigation/bottom-tabs`
+  - Pares nativos: `react-native-screens`, `react-native-safe-area-context`
+- __Gestos__: `react-native-gesture-handler`
+- __Iconos__: `react-native-vector-icons` (Ionicons)
+- __Almacenamiento__: `@react-native-async-storage/async-storage`
+- __Búsqueda/API__: Utilidad propia `src/utils/booksApi.ts` (Google Books API)
+
+---
+
+## ⚙️ Configuración rápida
+
+1) Instala dependencias JS
+```bash
+npm install
+# o
+yarn
+```
+
+2) Instala librerías (con pares nativos) usadas en el proyecto
+```bash
+# React Navigation núcleo + dependencias
+npm install @react-navigation/native
+npm install react-native-screens react-native-safe-area-context
+
+# Stacks y Tabs
+npm install @react-navigation/native-stack @react-navigation/bottom-tabs
+
+# Gestos
+npm install react-native-gesture-handler
+
+# Iconos
+npm install react-native-vector-icons
+
+# Almacenamiento
+npm install @react-native-async-storage/async-storage
+```
+
+3) iOS: CocoaPods (si aplica)
+```bash
+cd ios && pod install && cd ..
+```
+
+4) Android: permisos y build
+- El proyecto ya incluye `android.permission.INTERNET` y `android.permission.VIBRATE` en `android/app/src/main/AndroidManifest.xml`.
+- Asegúrate de tener un emulador o dispositivo conectado.
+```bash
+npm run android
+# o
+yarn android
+```
+
+5) iOS: ejecutar
+```bash
+npm run ios
+# o
+yarn ios
+```
+
+6) Inicia Metro (si no se inició automáticamente)
+```bash
+npm start
+# o
+yarn start
+```
+
+Consejos:
+- Si Metro se queda colgado, prueba con `npm start -- --reset-cache`.
+- En Android, si el dispositivo no conecta, prueba `adb reverse tcp:8081 tcp:8081`.
+
+Notas específicas:
+- `react-native-gesture-handler`: importa al inicio en `index.js`:
+  ```js
+  import 'react-native-gesture-handler';
+  ```
+- `react-native-vector-icons`: con autolinking suele bastar. Si no ves iconos en Android tras instalar, reconstruye la app. Como alternativa, ejecuta:
+  ```bash
+  npx react-native-asset
+  ```
+- `@react-native-async-storage/async-storage`: requiere rebuild tras instalar.
+
+---
+
+## 🔑 Variables y APIs
+
+- Google Books API: se consume sin API key para búsquedas públicas básicas.
+- Utilidad de API en `src/utils/booksApi.ts` (paginación, debounce, sugerencias).
+
+---
+
+## 📁 Estructura de carpetas (resumen)
+
+```
+src/
+  App.tsx                 # Navegación principal, tabs y theme
+  components/
+    BookListItem.tsx      # Tarjetas con animación sutil
+  screens/
+    SearchScreen.tsx      # Búsqueda, sugerencias, filtros, loaders
+    FavoritesScreen.tsx   # Lista y swipe-to-remove con confirmación
+    DetailsScreen.tsx     # Detalles del libro y toggle de favorito
+  utils/
+    booksApi.ts           # Llamadas a Google Books API
+    favorites.ts          # Persistencia con AsyncStorage
+```
+
+---
+
+## 🧪 Calidad y UX
+
+- Debounce en búsqueda y sugerencias para evitar spam de requests.
+- Skeleton loaders y estados de error con reintento.
+- Toast en Android al eliminar de favoritos.
+- Menú de filtros con overlay y animaciones (fade/scale) y vibración suave.
+
+---
+
+## 🤝 Contribuir
+
+1) Crea un branch desde `main`.
+2) Commits descriptivos y pequeños.
+3) Abre un PR explicando cambios, capturas si aplica.
+
+---
+
+## 📝 Licencia
+
+Este proyecto está bajo licencia MIT.
+
+---
+
 # Getting Started
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
